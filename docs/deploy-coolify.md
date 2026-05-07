@@ -12,11 +12,21 @@ This repository already includes an upstream self-host recipe under `.docker/sel
 ## Coolify setup
 
 1. Create a new `Docker Compose` resource in Coolify from this repository.
-2. Leave the compose file path at Coolify's default, so it picks up `docker-compose.yml`.
-3. Add the environment variables from [`.env.coolify.example`](../.env.coolify.example).
-4. Set `AFFINE_SERVER_EXTERNAL_URL` to the exact public URL you assign in Coolify, for example `https://affine.example.com`.
-5. Generate a strong `DB_PASSWORD`.
-6. Expose the `affine` service on port `3010` in Coolify's service settings.
+2. Use `Docker Compose` as the build pack, not `Nixpacks`.
+3. Set `Base Directory` to `/`.
+4. Set `Docker Compose Location` to `docker-compose.yml`.
+5. Add the environment variables from [`.env.coolify.example`](../.env.coolify.example).
+6. Set `AFFINE_SERVER_EXTERNAL_URL` to the exact public URL you assign in Coolify, for example `https://affine.example.com`.
+7. Generate a strong `DB_PASSWORD`.
+8. After Coolify loads the services, assign your public domain to the `affine` service and include the internal port, for example `https://affine.example.com:3010`.
+
+## Required variables
+
+The compose file marks these variables as required, so Coolify should highlight them if they are empty:
+
+- `AFFINE_SERVER_EXTERNAL_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
 
 ## Persistent data
 
@@ -33,4 +43,5 @@ These volumes should remain attached across redeployments.
 
 - The compose file defaults to `stable`, but you can switch to `beta` or `canary` with `AFFINE_REVISION`.
 - `AFFINE_INDEXER_ENABLED` is disabled to keep the self-host stack minimal.
+- The one-shot migration service is excluded from Coolify healthchecks so it can stop normally after preparing the database.
 - If you later want external Postgres or Redis managed by Coolify, you can replace the internal services and keep the same `DATABASE_URL` and `REDIS_SERVER_HOST` pattern.
