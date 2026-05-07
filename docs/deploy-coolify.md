@@ -1,6 +1,6 @@
 # Deploy AFFiNE on Coolify
 
-This repository already includes an upstream self-host recipe under `.docker/selfhost`, but that version is optimized for running `docker compose` manually on a server. For Coolify, use the root [`docker-compose.coolify.yml`](../docker-compose.coolify.yml) file instead.
+This repository already includes an upstream self-host recipe under `.docker/selfhost`, but that version is optimized for running `docker compose` manually on a server. For Coolify, use the root [`docker-compose.yml`](../docker-compose.yml) file instead.
 
 ## Why use the Coolify compose file
 
@@ -12,7 +12,7 @@ This repository already includes an upstream self-host recipe under `.docker/sel
 ## Coolify setup
 
 1. Create a new `Docker Compose` resource in Coolify from this repository.
-2. Point the compose file path to `docker-compose.coolify.yml`.
+2. Leave the compose file path at Coolify's default, so it picks up `docker-compose.yml`.
 3. Add the environment variables from [`.env.coolify.example`](../.env.coolify.example).
 4. Set `AFFINE_SERVER_EXTERNAL_URL` to the exact public URL you assign in Coolify, for example `https://affine.example.com`.
 5. Generate a strong `DB_PASSWORD`.
